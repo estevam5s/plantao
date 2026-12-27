@@ -1,0 +1,32 @@
+# 26/12/2026: Plantão, site e vigia dos bots do Telegram (contêiner plantao, /opt/plantao). Subdomínio próprio: criar o DNS e acrescentar o endereço na regra.
+http:
+  middlewares:
+    plantao-ratelimit:
+      rateLimit:
+        average: 30
+        period: 1s
+        burst: 80
+    plantao-envio:
+      buffering:
+        maxRequestBodyBytes: 7340032
+  routers:
+    https-plantao:
+      rule: "Host(`plantao.77-216-203-35.sslip.io`)"
+      service: plantao
+      entryPoints: [https]
+      priority: 100
+      middlewares: [compressao-estevam@file, plantao-ratelimit, plantao-envio]
+      tls:
+        certResolver: letsencrypt
+    http-plantao:
+      rule: "Host(`plantao.77-216-203-35.sslip.io`)"
+      service: plantao
+      entryPoints: [http]
+      priority: 100
+      middlewares: [redirect-to-https@file]
+  services:
+    plantao:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: "http://plantao:3000/"

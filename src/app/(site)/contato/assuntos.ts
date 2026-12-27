@@ -1,0 +1,1 @@
+export const ASSUNTOS: [string, string][] = [["pedido", "Pedir um bot"], ["erro", "Avisar de um bot com problema"], ["seguranca", "Avisar de uma falha de segurança"], ["dados", "Pedido sobre os meus dados (LGPD)"], ["outro", "Outro assunto"]];

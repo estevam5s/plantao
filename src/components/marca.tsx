@@ -1,0 +1,5 @@
+/** Balão de conversa com rosto: um olho é a barra que começa todo comando, o outro é o ponto. */
+const D = "M76 28H180A56 56 0 0 1 236 84V140A56 56 0 0 1 180 196H112L60 238A6 6 0 0 1 50 233V190A56 56 0 0 1 20 140V84A56 56 0 0 1 76 28ZM85.6 146.3L108.6 85.3A12 12 0 0 0 86.1 76.9L63.1 137.9A12 12 0 0 0 85.6 146.3ZM180 112A23 23 0 1 0 134 112A23 23 0 1 0 180 112Z";
+export const Balao = ({ className = "size-8", cor = "currentColor" }: { className?: string; cor?: string }) => <svg viewBox="14 22 228 222" className={className} aria-hidden="true"><path fill={cor} fillRule="evenodd" d={D} /></svg>;
+export const Marca = ({ className = "size-9" }: { className?: string }) => <svg viewBox="0 0 256 256" className={className} aria-hidden="true"><rect width="256" height="256" rx="58" fill="#FD5B38" /><g transform="translate(128 124) scale(.66) translate(-128 -128)"><path fill="#160703" fillRule="evenodd" d={D} /></g></svg>;
+export const Nome = ({ className = "" }: { className?: string }) => <span className={`inline-flex items-center gap-[.32em] font-semibold tracking-[-.03em] ${className}`}><Balao className="size-[1.15em]" cor="#FD5B38" />Plantão</span>;

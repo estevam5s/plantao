@@ -1,0 +1,9 @@
+import { q } from "@/lib/db";
+import { todos } from "@/lib/bots";
+import { Grafico } from "@/components/ui/bento";
+import { Barras, Numero, PageTitle, Pane, Vazio } from "@/components/painel/ui";
+export const metadata = { title: "Números" };
+export default async function Numeros() {
+  const [l, d, t] = await Promise.all([todos(), q<{ d: string; a: number; b: number }>("select to_char(d,'DD/MM') d, coalesce(sum(n) filter (where tipo='visita'),0)::int a, coalesce(sum(n) filter (where tipo='ver'),0)::int b from generate_series((now() at time zone 'America/Sao_Paulo')::date-89,(now() at time zone 'America/Sao_Paulo')::date,'1 day') d left join contagens c on c.dia=d::date group by d.d order by d.d"), q<{ tipo: string; n: number }>("select tipo, sum(n)::int n from contagens where dia > current_date-30 group by tipo")]), v = (k: string) => (t.find((x) => x.tipo === k)?.n ?? 0).toLocaleString("pt-BR"), ab = l.filter((b) => b.abertos);
+  return <><PageTitle title="Números" sub="Só totais por dia. O sistema não guarda quem viu nem quem abriu." /><div className="mb-3 grid gap-3 sm:grid-cols-3"><Numero rotulo="Páginas vistas" valor={v("visita")} sub="30 dias" /><Numero rotulo="Páginas de bot" valor={v("ver")} sub="30 dias" /><Numero rotulo="Abriram no Telegram" valor={v("abrir")} sub="30 dias" /></div><Grafico titulo="Movimento do site" nomeA="Páginas vistas" nomeB="Páginas de bot" pontos={d} className="mb-3 min-h-[380px]" /><div className="grid gap-3 lg:grid-cols-2"><Pane title="Mais vistos"><Barras itens={[...l].sort((a, b) => b.vistas - a.vistas).slice(0, 10).map((b) => ({ nome: b.nome, valor: b.vistas, href: `/painel/bots/${b.id}` }))} /></Pane><Pane title="Mais abertos">{ab.length ? <Barras itens={ab.sort((a, b) => b.abertos - a.abertos).slice(0, 10).map((b) => ({ nome: b.nome, valor: b.abertos, href: `/painel/bots/${b.id}` }))} /> : <Vazio>Ninguém abriu um bot pelo site ainda.</Vazio>}</Pane></div></>;
+}
