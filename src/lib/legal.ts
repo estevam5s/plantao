@@ -2,7 +2,7 @@
  *  Só descreve o que o sistema faz hoje: mudou o sistema, mude aqui. Revise com um advogado antes de vender o serviço. */
 export type Secao = { h: string; p?: string[]; l?: string[] };
 export type DocLegal = { slug: string; titulo: string; resumo: string; endereco?: string; secoes?: Secao[] };
-export const LEGAL_DATA = "26 de dezembro de 2026";
+export const LEGAL_DATA = "29 de dezembro de 2026";
 export const LEGAL_ISO = "2026-12-26";
 export const LEGAL: DocLegal[] = [
   {
@@ -69,6 +69,7 @@ export const LEGAL: DocLegal[] = [
         p: [
           "Contagem própria, sem cookie: só o total de páginas vistas por hora e por dia. Não há medidor de outra empresa, e nada identifica você.",
           "O servidor também registra IP, horário e endereço pedido, para segurança e para resolver defeitos.",
+          "Conversa do chat: o que você escrever, os arquivos que mandar e o e-mail, se você deixar. Serve para responder e retomar o assunto, e fica no servidor de atendimento do responsável (Chatwoot, na Contabo). Não mande senha nem documento.",
           "Base legal: legítimo interesse (LGPD, art. 7º, IX)."
         ]
       },
@@ -122,6 +123,7 @@ export const LEGAL: DocLegal[] = [
         h: "1. Visitando o site",
         p: [
           "As páginas públicas não gravam cookie. Por isso não há aviso pedindo permissão.",
+          "Se você mandar mensagem no chat, o navegador guarda o código da conversa, para você continuar de onde parou. Sem mensagem, nada é guardado pelo chat.",
           "Contagem própria, sem cookie: só o total de páginas vistas por hora e por dia. Não há medidor de outra empresa, e nada identifica você."
         ]
       },
@@ -285,6 +287,7 @@ export const LEGAL: DocLegal[] = [
       {
         h: "1. Prazos",
         l: [
+          "Mensagens do chat: até serem apagadas pelo responsável ou a pedido.",
           "Mensagens do formulário de contato: 12 meses, ou antes se você pedir.",
           "Sessões e tentativas de login: 6 meses.",
           "Auditoria do painel: 12 meses.",
