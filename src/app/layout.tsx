@@ -6,6 +6,7 @@ import "@fontsource-variable/geist-mono";
 import "./globals.css";
 import { Progresso } from "@/components/ui/progresso";
 import { URL_SITE } from "@/lib/marca";
+import Abertura from "@/components/abertura";
 const D = "Bots de Telegram feitos por Estevam Souza para restaurante, estudo, ar-condicionado e servidor. Veja o que cada um faz, os comandos e se está no ar agora.";
 export const metadata: Metadata = {
   metadataBase: new URL(URL_SITE), title: { default: "Plantão: bots de Telegram e o estado de cada um", template: "%s | Plantão" }, description: D, applicationName: "Plantão",
@@ -14,5 +15,5 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#0F0F0F", width: "device-width", initialScale: 1 };
 export default function Raiz({ children }: { children: React.ReactNode }) {
-  return <html lang="pt-BR"><body><a className="pular" href="#conteudo">Pular para o conteúdo</a><Suspense><Progresso /></Suspense>{children}</body></html>;
+  return <html lang="pt-BR"><body><Abertura /><a className="pular" href="#conteudo">Pular para o conteúdo</a><Suspense><Progresso /></Suspense>{children}</body></html>;
 }
