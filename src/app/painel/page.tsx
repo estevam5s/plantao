@@ -1,3 +1,4 @@
+import { foto } from "@/lib/fotos";
 import { requireAdmin } from "@/lib/auth";
 import { one, q } from "@/lib/db";
 import { ago } from "@/lib/format";
@@ -18,7 +19,7 @@ export default async function Visao() {
   const pior = [...vivos].sort((x, y) => ["fora", "alerta", "ok", "sem"].indexOf(x.estado) - ["fora", "alerta", "ok", "sem"].indexOf(y.estado)).slice(0, 5).reverse(), grupos = Object.entries(l.reduce<Record<string, number>>((o, x) => ({ ...o, [x.grupo]: (o[x.grupo] ?? 0) + 1 }), {})).map(([nome, valor]) => ({ nome, valor })).sort((x, y) => y.valor - x.valor), tot = horas.reduce((t, h) => t + h.total, 0), bom = horas.reduce((t, h) => t + h.bom, 0);
   return <><h1 className="sr-only">Visão geral</h1><Grade>
     <Abertura nome={a.name.split(" ")[0]} frase={n("fora") ? `${n("fora")} ${n("fora") === 1 ? "bot precisa" : "bots precisam"} de você.` : "Nenhum bot fora do ar."} rotulo="Páginas vistas em 30 dias" valor={vis} sub={<span className="text-muted-foreground">{ant ? `${ant.toLocaleString("pt-BR")} nos 30 dias anteriores` : "primeiro mês de contagem"}</span>} legenda="Páginas vistas por dia" dias={m30.map((x) => ({ d: x.d, v: x.visitas, txt: `${x.visitas} páginas` }))} />
-    <Cartas titulo="Olhar primeiro" cartas={pior.map((x, i) => ({ id: String(x.id), nome: x.nome, selo: ESTADO[situ(x)], linha: `@${x.usuario}`, sub: x.visto_em ? `medido ${ago(x.visto_em)}` : "nunca medido", valor: x.disponivel != null ? `${r1(x.disponivel).toLocaleString("pt-BR")}%` : "", href: `/painel/bots/${x.id}`, cor: CORES[i % 5][0], cor2: CORES[i % 5][1], tinta: CORES[i % 5][2] }))} />
+    <Cartas titulo="Olhar primeiro" cartas={pior.map((x, i) => ({ id: String(x.id), nome: x.nome, foto: foto(x.usuario), selo: ESTADO[situ(x)], linha: `@${x.usuario}`, sub: x.visto_em ? `medido ${ago(x.visto_em)}` : "nunca medido", valor: x.disponivel != null ? `${r1(x.disponivel).toLocaleString("pt-BR")}%` : "", href: `/painel/bots/${x.id}`, cor: CORES[i % 5][0], cor2: CORES[i % 5][1], tinta: CORES[i % 5][2] }))} />
     <Medidor titulo="No ar" unidade="%" leituras={[{ nome: "24 h", valor: r1(med?.d1 ?? 0), texto: "das medições de hoje" }, { nome: "7 dias", valor: r1(med?.d7 ?? 0), texto: "das medições da semana" }, { nome: "30 dias", valor: r1(med?.d30 ?? 0), texto: "das medições do mês" }]} />
     <Grafico titulo="Interesse nos bots" nomeA="Páginas de bot" nomeB="Abriram no Telegram" pontos={dias.map((x) => ({ d: x.d, a: x.ver, b: x.abrir }))} />
     <Divisao titulo="Por turma" total={`${l.length} bots`} itens={grupos} />

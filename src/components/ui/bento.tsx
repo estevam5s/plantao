@@ -87,7 +87,7 @@ export function Abertura({ nome, frase, rotulo, valor, sufixo = "", casas = 0, s
 }
 
 /* ---------------- pilha de cartões ---------------- */
-export type Carta = { id: string; nome: string; selo: string; linha: string; sub: string; valor?: string; href: string; cor: string; cor2: string; tinta: string };
+export type Carta = { foto?: string | null; id: string; nome: string; selo: string; linha: string; sub: string; valor?: string; href: string; cor: string; cor2: string; tinta: string };
 export function Cartas({ titulo, cartas }: { titulo: string; cartas: Carta[] }) {
   const [ordem, setOrdem] = React.useState(() => cartas.map((c) => c.id));
   const mont = useMontado(), red = useReduzido(), PEEK = 46, fundo = ordem.length - 1;
@@ -108,7 +108,7 @@ export function Cartas({ titulo, cartas }: { titulo: string; cartas: Carta[] }) 
                   <span aria-hidden className="absolute inset-0 overflow-hidden rounded-[12px]" style={{ backgroundImage: `linear-gradient(180deg, oklch(1 0 0 / .3) 0%, transparent 34%), radial-gradient(110% 90% at 100% 0%, ${c.cor2} 0%, transparent 60%), linear-gradient(135deg, ${c.cor} 0%, ${c.cor2} 100%)`, boxShadow: "inset 0 1px 0 oklch(1 0 0 / .5), inset 0 0 0 1px oklch(1 0 0 / .16)" }}>
                     <span className="absolute inset-0" style={{ backgroundImage: "linear-gradient(115deg, transparent 18%, oklch(.9 .12 350 / .55) 32%, oklch(.92 .1 220 / .55) 42%, oklch(.94 .14 130 / .5) 52%, oklch(.92 .12 60 / .45) 62%, transparent 78%)", backgroundSize: "260% 100%", backgroundPosition: `${brilho + atras * 18}% 0`, mixBlendMode: "soft-light", transition: "background-position 700ms cubic-bezier(.22,1,.36,1)" }} />
                   </span>
-                  <span className="relative flex items-center justify-between gap-3 px-4 pt-4"><span className="truncate text-[13px] font-bold tracking-tight">{c.nome}</span><span className="shrink-0 font-mono text-[11px] font-semibold opacity-80">{c.selo}</span></span>
+                  <span className="relative flex items-center justify-between gap-3 px-4 pt-4"><span className="flex min-w-0 items-center gap-2">{c.foto && <img src={c.foto} alt="" width={24} height={24} className="size-6 shrink-0 rounded-[24%] object-cover" />}<span className="truncate text-[13px] font-bold tracking-tight">{c.nome}</span></span><span className="shrink-0 font-mono text-[11px] font-semibold opacity-80">{c.selo}</span></span>
                 </span></span>
               </button>
             );

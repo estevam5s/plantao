@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { dateTime } from "@/lib/format";
 import { ESTADO, GRUPOS } from "@/lib/marca";
 import { escreverConversa, porId, situ } from "@/lib/bots";
+import { Rosto } from "@/components/site/pecas";
 import { q } from "@/lib/db";
 import { Badge, Campo, Certeza, Chave, Enviar, Form, PageTitle, Pane, Vazio } from "@/components/painel/ui";
 import { apagarBot, conferirAgora, enviarComandos, guardarToken, publicar, puxarComandos, salvarBot, salvarComandos, salvarConversa, tirarToken } from "../../acoes";
@@ -10,7 +11,7 @@ export const metadata = { title: "Editar bot" };
 export default async function Editar({ params }: { params: Promise<{ id: string }> }) {
   const n = Number((await params).id), b = Number.isInteger(n) && n > 0 && n < 2147483647 ? await porId(n) : null; if (!b) notFound();
   const m = await q<{ id: string; em: string; estado: string; ms: number | null; fila: number | null; texto: string }>("select id,em,estado,ms,fila,texto from checagens where bot_id=$1 order by em desc limit 10", [n]), I = <input type="hidden" name="id" value={b.id} />, k = situ(b), cor = { ok: "ok", alerta: "aviso", fora: "erro" }[k as "ok"] ?? "nada";
-  return <><PageTitle title={b.nome} sub={<span className="flex flex-wrap items-center gap-2"><code>@{b.usuario}</code><Badge k={cor}>{ESTADO[k]}</Badge><Badge k={b.publicado ? "ok" : "nada"}>{b.publicado ? "no site" : "fora do site"}</Badge></span>}><a href={`https://t.me/${b.usuario}`} target="_blank" rel="noopener" className="cb-btn">Abrir no Telegram</a>{b.publicado && <Link href={`/bots/${b.usuario}`} target="_blank" className="cb-btn">Ver no site</Link>}</PageTitle>
+  return <><PageTitle title={b.nome} sub={<span className="flex flex-wrap items-center gap-2"><Rosto nome={b.nome} usuario={b.usuario} className="mr-1 size-11" /><code>@{b.usuario}</code><Badge k={cor}>{ESTADO[k]}</Badge><Badge k={b.publicado ? "ok" : "nada"}>{b.publicado ? "no site" : "fora do site"}</Badge></span>}><a href={`https://t.me/${b.usuario}`} target="_blank" rel="noopener" className="cb-btn">Abrir no Telegram</a>{b.publicado && <Link href={`/bots/${b.usuario}`} target="_blank" className="cb-btn">Ver no site</Link>}</PageTitle>
     <div className="grid items-start gap-3 lg:grid-cols-[minmax(0,1fr)_350px]"><div className="grid min-w-0 gap-3">
       <Pane title="Ficha"><Form action={salvarBot} className="grid gap-4 sm:grid-cols-2">{I}
         <Campo rotulo="Nome"><input name="nome" className="cb-input" defaultValue={b.nome} required maxLength={60} /></Campo><Campo rotulo="Turma"><select name="grupo" className="cb-input" defaultValue={b.grupo}>{GRUPOS.map((g) => <option key={g}>{g}</option>)}</select></Campo>

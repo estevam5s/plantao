@@ -1,0 +1,3 @@
+/** Foto de cada bot no Telegram, guardada em public/bots. Refazer com scripts/fotos.mjs. */
+const FOTOS = new Set(["agenthermessetupbot", "automesaflow_bot", "bizanalyticsai_bot", "cluster_easypanel_bot", "clustervpsbot", "evo_personal_vps_bot", "fog_pmf_bot", "github_estevam5s_profile_bot", "hermes_vps_personal_bot", "iot_home_project_bot", "my_new_jarvis_assistant_bot", "n8n_personal_server_bot", "openclaw_vps_personal_bot", "pedacinhodoceubot", "pytrack_saas_bot", "scrummtr_bot", "secsaas_bot", "seniorprofessionalbot", "supabaseclusterbot", "zynio_bot"]);
+export const foto = (usuario?: string | null) => (usuario && FOTOS.has(usuario.toLowerCase()) ? `/bots/${usuario.toLowerCase()}.webp` : null);
