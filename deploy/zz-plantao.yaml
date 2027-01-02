@@ -15,7 +15,7 @@ http:
       service: plantao
       entryPoints: [https]
       priority: 100
-      middlewares: [compressao-estevam@file, plantao-ratelimit, plantao-envio]
+      middlewares: [portao@file, compressao-estevam@file, plantao-ratelimit, plantao-envio]
       tls:
         certResolver: letsencrypt
     http-plantao:
